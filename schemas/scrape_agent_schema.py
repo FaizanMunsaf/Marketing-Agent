@@ -18,8 +18,8 @@ class AgentRequest(BaseModel):
 
 class AgentResponse(BaseModel):
     status: str
-    steps: int
+    saved: bool
+    lead: Optional[dict[str, Any]] = None
     memory: list
-    final_result: Any
-    error: Optional[str]
+    error: Optional[str] = None
 

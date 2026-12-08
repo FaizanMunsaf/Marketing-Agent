@@ -6,3 +6,9 @@ __pycache__/
 .DS_Store
 .idea/
 .qodo
+.venv
+agent.db
+*.sqlite
+*.sqlite-*
+checkpoints*.db
+.pytest_cache/

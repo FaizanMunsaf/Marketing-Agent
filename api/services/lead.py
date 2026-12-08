@@ -3,13 +3,13 @@ from schemas.scrape_agent_schema import AgentRequest
 from utils.extract_email import extract_emails, get_best_email
 from ds.scrape.scrape_site import scrape_site
 from ds.extractor.lead import lead_extractor
-from config.settings import qwen_llm_client as llm
 from ds.graph.scrape_build import build_agent
 
 def process_url(url: str):
-    html = scrape_site(url)
+    page = scrape_site(url)
+    html = page.get("html") or ""
 
-    llm_data = lead_extractor(html)
+    llm_data = lead_extractor(page.get("text") or html)
     emails = extract_emails(html)
 
     email = get_best_email(

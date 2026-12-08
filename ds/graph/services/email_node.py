@@ -15,11 +15,12 @@ def email_node(state):
 
 def send_node(state):
     print("Sending Email =", state["email"])
-    send_email(
-        to_email="test.faizansocialmedia@gmail.com",
+    # Sends only when SEND_EMAILS_ENABLED=true; otherwise a dry run.
+    result = send_email(
+        to_email=state.get("email_to") or "lead@example.com",
         subject=state["email"].subject,
         body=state["email"].body
     )
 
-    state["status"] = "sent"
+    state["status"] = result.get("status", "sent")
     return state

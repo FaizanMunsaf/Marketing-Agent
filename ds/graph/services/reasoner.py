@@ -4,15 +4,13 @@ from typing import Literal, Optional
 from pydantic import BaseModel
 
 from ds.prompts.conditional_edge import AGENT_PROMPT
-from config.settings import qwen_llm_client as llm
+from ds.llm.factory import get_llm
 from langchain_core.messages import HumanMessage
 
 
 class ReasonerOutput(BaseModel):
     action: Literal["scrape", "extract_lead", "find_email", "finish"]
     input: Optional[dict | str] = None
-
-structured_llm = llm.with_structured_output(ReasonerOutput)
 
 
 def agent_reasoner(state):
@@ -25,6 +23,7 @@ def agent_reasoner(state):
         error=state.get("error"),
     )
 
+    structured_llm = get_llm().with_structured_output(ReasonerOutput)
     result: ReasonerOutput = structured_llm.invoke([
         HumanMessage(content=prompt)
     ])

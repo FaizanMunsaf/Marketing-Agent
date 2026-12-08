@@ -4,15 +4,14 @@ from ds.scrape.scrape_site import scrape_site
 from ds.extractor.lead import lead_extractor
 
 
-# -------------------------
-# TOOLS
-# -------------------------
+# Legacy in-process tools used by the original ReAct-style agent
+# (POST /agents/run-lead-agent). The newer orchestrated agent discovers its
+# tools from the MCP server instead: see mcp_server/server.py.
 
 def tool_scrape(url: str):
-    return {
-        "url": url,
-        "html": scrape_site(url)
-    }
+    page = scrape_site(url)
+    # the LLM works on cleaned text; raw HTML stays out of the prompt
+    return {"url": url, "html": page.get("text") or page.get("error") or ""}
 
 
 def tool_extract_lead(payload: dict):

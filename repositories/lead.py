@@ -1,20 +1,21 @@
-
-from envs.testenv.Lib import json
+import json
 
 from config.connection import SessionLocal
 from models.lead_session import Lead
 
 def get_lead_by_id(lead_id):
-    db = SessionLocal()
-    lead = db.query(Lead).filter_by(id=lead_id).first()
-    return lead
+    with SessionLocal() as db:
+        return db.query(Lead).filter_by(id=lead_id).first()
 
 def get_lead_by_state(state):
     return get_lead_by_id(state["lead_id"])
 
-def get_all_leads():
-    db = SessionLocal()
-    return db.query(Lead).all()
+def get_all_leads(limit: int | None = None):
+    with SessionLocal() as db:
+        query = db.query(Lead)
+        if limit:
+            query = query.limit(limit)
+        return query.all()
 
 def create_lead(data: dict):
     db = SessionLocal()

@@ -17,6 +17,7 @@ def load_lead(state):
         "website": lead.website,
         "raw_data": lead.raw_data,
         "score": lead.score,
+        "email_to": lead.email,
     })
     return state
 

@@ -12,6 +12,7 @@ class State(TypedDict, total=False):
     lead_id: str
     company: str
     website: str
+    email_to: str | None
     raw_data: str
     score: int | None
     status: str

@@ -2,7 +2,7 @@
 from typing import Optional
 
 from fastapi import APIRouter
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 from repositories.lead import get_all_leads
 from ds.scrape.serp_api import get_urls
 from api.services.lead import process_url
@@ -19,8 +19,7 @@ class LeadResponse(BaseModel):
     score: Optional[int]
     status: Optional[str]
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 @router.get("/", response_model=list[LeadResponse])
 def get_every_leads():
